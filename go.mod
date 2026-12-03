@@ -3,8 +3,8 @@ module github.com/sixnineone/meui-mobile
 go 1.25.0
 
 require (
-	github.com/sixnineone/meui v0.4.4
-	github.com/sixnineone/meui-gl v0.2.3
+	github.com/sixnineone/meui v0.5.0
+	github.com/sixnineone/meui-gl v0.3.0
 )
 
 require (

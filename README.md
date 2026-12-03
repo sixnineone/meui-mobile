@@ -22,6 +22,48 @@ never positions the shell.
 - **QML or Go** — the same `MobileShell`/`MobilePage` types and the same
   `phoneapp` kitchen sink on the desktop or Android.
 
+## Android readiness
+
+Android is the supported mobile target. The table is deliberately blunt: **Ready**
+means a working Android path exists, **Partial** means it works but has a material
+limitation, and **Not yet** means there is no Android implementation.
+
+| Area | Status | Notes |
+|---|---|---|
+| Shell, pages, app bar/large title, FAB, snackbar | **Ready** | Android and iOS idioms; bottom bar or tablet rail |
+| Safe area, inset handling, density | **Ready** | Logical coordinates at 411×914 on a 1080×2400 phone |
+| Keyboard / IME avoidance | **Ready** | Focus-driven; page and bar lift above the keyboard |
+| APK build | **Ready** | `meui new --ui mobile` + `meui apk`; no Gradle |
+| Text input, mouse, touch, back key | **Ready** | Touch drives the same widgets as mouse |
+| Clipboard (text) | **Ready** | Through SDL |
+| Power, battery, charging | **Ready** | Through SDL |
+| System theme query | **Ready** | Query only; no change stream yet |
+| Accelerometer / gyroscope | **Partial** | SDL; only the first sensor of a kind; no rate control |
+| Permissions | **Partial** | Android JNI; coarse status, no rationale/version mapping yet |
+| Connectivity | **Partial** | Online/metered query; no type or change events yet |
+| Share | **Partial** | Text + URL only; no files/images yet |
+| Notifications | **Partial** | Local only; fixed channel; no actions, cancel or tap routing yet |
+| Location | **Partial** | Last-known only; no stream or background policy yet |
+| Biometrics | **Partial** | Android prompt; no iOS host |
+| System bars | **Partial** | Edge-to-edge and icon appearance |
+| File picker | **Partial** | Picker opens; content-URI read/write is being wired |
+| App lifecycle | **Not yet** | Background/foreground callbacks are the next priority |
+| Orientation events | **Not yet** | No neutral query/event yet |
+| App data / preferences | **Not yet** | `AppDataDir` is not wired to the Android pref path |
+| Camera / photo picker | **Not yet** | Permission exists; no capture or picker |
+| Audio / microphone | **Not yet** | No audio capability |
+| Secure storage | **Not yet** | No Keystore abstraction |
+| Keep awake / orientation lock | **Not yet** | No screen-control API |
+| Device / OS / locale info | **Not yet** | Not on the neutral surface |
+| Deep links / app links | **Not yet** | No host routing |
+| Push notifications | **Not yet** | Local notifications only |
+| Accessibility semantics | **Not yet** | Not exposed or audited |
+| Magnetometer / step counter / barometer | **Not yet** | SDL does not cover these |
+| iOS device integration | **Not yet** | The iOS look is a visual idiom only; there is no iOS host/build |
+
+The detailed evidence and sequencing live in the core
+[mobile feature-set assessment](https://github.com/sixnineone/meui/blob/main/docs/mobile-featureset.md).
+
 ## Install
 
 ```sh

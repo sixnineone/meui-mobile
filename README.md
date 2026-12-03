@@ -51,7 +51,7 @@ limitation, and **Not yet** means there is no Android implementation.
 | File picker and app data | **Ready** | SDL picker + ContentResolver read/write; `AppDataDir` on the app-private path |
 | Sensors | **Ready** | Accelerometer, gyroscope, magnetometer, barometer, step counter; `SensorsWithRate` controls cadence |
 | Haptics | **Ready** | Android predefined effects/strong fallback |
-| Photo picker and camera | **Ready** | Android photo picker and MediaStore camera capture |
+| Photo picker and camera | **Ready** | Android photo picker and FileProvider camera capture |
 | Secure storage | **Ready** | Android Keystore AES/GCM |
 | Keep awake | **Ready** | `Screen.SetKeepAwake` |
 | Deep links / app links | **Ready** | `meui.json` links generate intent filters; delivered through `mobile.Services` |

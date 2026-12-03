@@ -59,7 +59,7 @@ limitation, and **Not yet** means there is no Android implementation.
 | Accessibility | **Partial** | Shell navigation and app-published nodes are exposed; arbitrary GL content still needs labels |
 | Push notifications | **App-owned** | Local transport and deep links are framework; FCM/APNs stay in the app |
 | Back stack | **Ready** | `PushPage`/`Back` history in addition to tab fallback |
-| iOS device integration | **Not yet** | The iOS look is a visual idiom only; there is no iOS host/build |
+| iOS device integration | **In progress** | Host scaffold exists privately; no macOS/Xcode build has been verified. iOS remains idiom-only until it builds |
 
 The detailed evidence and sequencing live in the core
 [mobile feature-set assessment](https://github.com/sixnineone/meui/blob/main/docs/mobile-featureset.md).

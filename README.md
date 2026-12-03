@@ -56,7 +56,7 @@ limitation, and **Not yet** means there is no Android implementation.
 | Keep awake | **Ready** | `Screen.SetKeepAwake` |
 | Deep links / app links | **Ready** | `meui.json` links generate intent filters; delivered through `mobile.Services` |
 | Audio | **Ready** | Signed 16-bit PCM playback and microphone capture; no decoder/mixer |
-| Accessibility | **Partial** | Screen-reader announcements; no GL widget semantic tree yet |
+| Accessibility | **Partial** | Shell navigation is a virtual accessibility tree; app widget content still needs labels |
 | Push notifications | **App-owned** | Local transport and deep links are framework; FCM/APNs stay in the app |
 | Back stack | **Ready** | `PushPage`/`Back` history in addition to tab fallback |
 | iOS device integration | **Not yet** | The iOS look is a visual idiom only; there is no iOS host/build |

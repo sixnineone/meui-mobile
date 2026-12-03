@@ -260,6 +260,7 @@ type Shell struct {
 	lifecycleID   func()
 	orientationID func()
 	deeplinkID    func()
+	a11yID        func()
 }
 
 // NewShell builds an empty shell. QML calls this; Go callers normally use New.
@@ -728,6 +729,10 @@ func (s *Shell) SetServices(services *Services) *Shell {
 		s.deeplinkID()
 		s.deeplinkID = nil
 	}
+	if s.a11yID != nil {
+		s.a11yID()
+		s.a11yID = nil
+	}
 	s.services = services
 	if services != nil {
 		s.lifecycleID = services.OnLifecycle(func(state platform.LifecycleState) {
@@ -747,7 +752,11 @@ func (s *Shell) SetServices(services *Services) *Shell {
 				s.OnDeepLink(url)
 			}
 		})
+		if services.Accessibility != nil {
+			s.a11yID = services.Accessibility.OnAction(s.handleAccessibilityAction)
+		}
 	}
+	s.syncAccessibility()
 	return s
 }
 
@@ -857,6 +866,98 @@ func (s *Shell) PanelAt(x, y float32) meui.Widget {
 		}
 	}
 	return s
+}
+
+// syncAccessibility publishes the shell navigation as virtual accessibility
+// nodes. It is intentionally shallow: page content remains app-owned (and the
+// GL widget tree still needs its own semantic pass).
+func (s *Shell) syncAccessibility() {
+	if s.services == nil || s.services.Accessibility == nil {
+		return
+	}
+	var nodes []platform.AccessibilityNode
+	title := s.title
+	if s.active >= 0 && s.active < len(s.pages) && s.pages[s.active].Title != "" {
+		title = s.pages[s.active].Title
+	}
+	if title != "" {
+		nodes = append(nodes, platform.AccessibilityNode{
+			ID: "page:title", Label: title, Role: "heading",
+			Bounds: s.contentRect,
+		})
+	}
+	if s.nav != nil && visible(s.nav) && len(s.pages) > 0 {
+		r := s.nav.FrameRect()
+		iw := r.Width / float32(len(s.pages))
+		for i, p := range s.pages {
+			label := p.Label
+			if label == "" {
+				label = p.Title
+			}
+			nodes = append(nodes, platform.AccessibilityNode{
+				ID: fmt.Sprintf("nav:%d", i), Label: label, Role: "tab",
+				Bounds:    graphics.NewRect(r.X+float32(i)*iw, r.Y, iw, r.Height),
+				Clickable: true,
+			})
+		}
+	}
+	if s.rail != nil && visible(s.rail) && len(s.pages) > 0 {
+		r := s.rail.FrameRect()
+		ih := r.Height / float32(len(s.pages))
+		for i, p := range s.pages {
+			label := p.Label
+			if label == "" {
+				label = p.Title
+			}
+			nodes = append(nodes, platform.AccessibilityNode{
+				ID: fmt.Sprintf("nav:%d", i), Label: label, Role: "tab",
+				Bounds:    graphics.NewRect(r.X, r.Y+float32(i)*ih, r.Width, ih),
+				Clickable: true,
+			})
+		}
+	}
+	for i, a := range s.actions {
+		if i >= len(s.headerActs) || !s.headerActs[i].Visible() {
+			continue
+		}
+		nodes = append(nodes, platform.AccessibilityNode{
+			ID: "action:" + a.ID, Label: a.Tooltip, Role: "button",
+			Bounds: s.headerActs[i].FrameRect(), Clickable: true,
+		})
+	}
+	if s.fab != nil && s.fab.Visible() {
+		nodes = append(nodes, platform.AccessibilityNode{
+			ID: "fab", Label: s.fabLabel, Role: "button",
+			Bounds: s.fab.FrameRect(), Clickable: true,
+		})
+	}
+	if s.avatar != nil && s.avatar.Visible() {
+		nodes = append(nodes, platform.AccessibilityNode{
+			ID: "avatar", Label: "Profile", Role: "button",
+			Bounds: s.avatar.FrameRect(), Clickable: true,
+		})
+	}
+	_ = s.services.Accessibility.SetNodes(nodes)
+}
+
+func (s *Shell) handleAccessibilityAction(id string) {
+	switch {
+	case strings.HasPrefix(id, "nav:"):
+		var i int
+		if _, err := fmt.Sscanf(id, "nav:%d", &i); err == nil {
+			s.ShowPage(i)
+		}
+	case strings.HasPrefix(id, "action:"):
+		s.fireAction(strings.TrimPrefix(id, "action:"))
+	case id == "fab":
+		if s.OnFAB != nil {
+			s.OnFAB()
+		}
+	case id == "avatar":
+		if s.OnAvatar != nil {
+			s.OnAvatar()
+		}
+	}
 }
 
 // ValidateLayout places the chrome, the pages and the overlays. It is called by

@@ -38,27 +38,27 @@ limitation, and **Not yet** means there is no Android implementation.
 | Clipboard (text) | **Ready** | Through SDL |
 | Power, battery, charging | **Ready** | Through SDL |
 | System theme query | **Ready** | Query only; no change stream yet |
-| Accelerometer / gyroscope | **Partial** | SDL; only the first sensor of a kind; no rate control |
-| Permissions | **Partial** | Android JNI; coarse status, no rationale/version mapping yet |
-| Connectivity | **Partial** | Online/metered query; no type or change events yet |
-| Share | **Partial** | Text + URL only; no files/images yet |
-| Notifications | **Partial** | Local only; fixed channel; no actions, cancel or tap routing yet |
+| App lifecycle | **Ready** | Background/foreground/low-memory through the Activity and `mobile.Services` |
+| Orientation | **Ready** | Query plus change events; `Screen` can lock orientation |
+| Device / OS / locale info | **Ready** | Manufacturer, model, OS, locale, app id/version |
+| Permissions | **Ready** | API-level mapping, not-determined, rationale, notification fallback |
+| Connectivity | **Ready** | Online, metered, transport, and change events |
+| Share | **Ready** | Text/URL and one `content://` file |
+| Notifications | **Ready** | Channels, importance, deep-link data, cancel; local only |
 | Location | **Partial** | Last-known only; no stream or background policy yet |
 | Biometrics | **Partial** | Android prompt; no iOS host |
 | System bars | **Partial** | Edge-to-edge and icon appearance |
-| File picker | **Partial** | Picker opens; content-URI read/write is being wired |
-| App lifecycle | **Not yet** | Background/foreground callbacks are the next priority |
-| Orientation events | **Not yet** | No neutral query/event yet |
-| App data / preferences | **Not yet** | `AppDataDir` is not wired to the Android pref path |
-| Camera / photo picker | **Not yet** | Permission exists; no capture or picker |
+| File picker and app data | **Ready** | SDL picker + ContentResolver read/write; `AppDataDir` on the app-private path |
+| Sensors | **Ready** | Accelerometer, gyroscope, magnetometer, barometer, step counter; no rate control |
+| Haptics | **Ready** | Android predefined effects/strong fallback |
+| Photo picker | **Ready** | Android system photo picker; no capture yet |
+| Secure storage | **Ready** | Android Keystore AES/GCM |
+| Keep awake | **Ready** | `Screen.SetKeepAwake` |
+| Deep links / app links | **Ready** | `meui.json` links generate intent filters; delivered through `mobile.Services` |
+| Camera capture | **Not yet** | Photo picker exists; no in-app camera |
 | Audio / microphone | **Not yet** | No audio capability |
-| Secure storage | **Not yet** | No Keystore abstraction |
-| Keep awake / orientation lock | **Not yet** | No screen-control API |
-| Device / OS / locale info | **Not yet** | Not on the neutral surface |
-| Deep links / app links | **Not yet** | No host routing |
 | Push notifications | **Not yet** | Local notifications only |
 | Accessibility semantics | **Not yet** | Not exposed or audited |
-| Magnetometer / step counter / barometer | **Not yet** | SDL does not cover these |
 | iOS device integration | **Not yet** | The iOS look is a visual idiom only; there is no iOS host/build |
 
 The detailed evidence and sequencing live in the core

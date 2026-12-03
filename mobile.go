@@ -255,6 +255,13 @@ type Shell struct {
 	OnOrientationChanged func(platform.Orientation)
 	// OnDeepLink fires for an app link delivered while the app is running.
 	OnDeepLink func(string)
+	// AccessibilityNodes lets the app publish labels and hit boxes for its own
+	// GL-drawn content. The shell appends them to its navigation/action nodes on
+	// every accessibility sync.
+	AccessibilityNodes func() []platform.AccessibilityNode
+	// OnAccessibilityAction receives activation of an app-owned node. It returns
+	// true when the app handled the action.
+	OnAccessibilityAction func(id string) bool
 
 	services      *Services
 	lifecycleID   func()
@@ -937,6 +944,9 @@ func (s *Shell) syncAccessibility() {
 			Bounds: s.avatar.FrameRect(), Clickable: true,
 		})
 	}
+	if s.AccessibilityNodes != nil {
+		nodes = append(nodes, s.AccessibilityNodes()...)
+	}
 	_ = s.services.Accessibility.SetNodes(nodes)
 }
 
@@ -956,6 +966,10 @@ func (s *Shell) handleAccessibilityAction(id string) {
 	case id == "avatar":
 		if s.OnAvatar != nil {
 			s.OnAvatar()
+		}
+	default:
+		if s.OnAccessibilityAction != nil {
+			s.OnAccessibilityAction(id)
 		}
 	}
 }

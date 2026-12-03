@@ -77,7 +77,7 @@ links.
 ## Install
 
 ```sh
-go get github.com/sixnineone/meui-mobile@v0.3.6
+go get github.com/sixnineone/meui-mobile@v0.3.7
 ```
 
 Go 1.25 or later. The module depends on `github.com/sixnineone/meui` v0.4.2 and `github.com/sixnineone/meui-gl` v0.2.2.

@@ -64,9 +64,10 @@ func NewWithPreset(style mobile.Style, width, height int, preset string) (*App, 
 	return &App{Scene: scene, Shell: shell, Root: root}, nil
 }
 
-// Bind attaches the shell to the platform window and its safe area.
-func (a *App) Bind(w platform.Window) {
-	a.Shell.Bind(w, a.Root)
+// Bind attaches the shell to the platform window and its safe area. An
+// optional Services value supplies lifecycle, orientation and deep links.
+func (a *App) Bind(w platform.Window, services ...*mobile.Services) {
+	a.Shell.Bind(w, a.Root, services...)
 }
 
 // SetInsets sets the safe area before a headless layout.

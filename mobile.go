@@ -244,6 +244,21 @@ type Shell struct {
 	// app handled the gesture; returning false lets the shell pop a page and,
 	// at the first page, lets the platform close the window.
 	OnBack func() bool
+	// OnLifecycle fires for application lifecycle changes after Bind has been
+	// given Services. It runs on the UI thread.
+	OnLifecycle func(platform.LifecycleState)
+	// OnLowMemory fires when the OS asks the app to release caches. The shell
+	// does not own the app's caches, so this is a hook rather than automatic.
+	OnLowMemory func()
+	// OnOrientationChanged fires after Bind has been given Services.
+	OnOrientationChanged func(platform.Orientation)
+	// OnDeepLink fires for an app link delivered while the app is running.
+	OnDeepLink func(string)
+
+	services      *Services
+	lifecycleID   func()
+	orientationID func()
+	deeplinkID    func()
 }
 
 // NewShell builds an empty shell. QML calls this; Go callers normally use New.
@@ -626,9 +641,12 @@ func (s *Shell) SetRoot(root *meui.Window) {
 // Bind attaches the shell to its platform window and its root. The root is the
 // content window used for modals; the platform window supplies resize, insets
 // and size. Call it after App.AddWindow.
-func (s *Shell) Bind(w platform.Window, root *meui.Window) {
+func (s *Shell) Bind(w platform.Window, root *meui.Window, services ...*Services) {
 	if w == nil {
 		return
+	}
+	if len(services) > 0 {
+		s.SetServices(services[0])
 	}
 	s.window = root
 	s.SetFrameRect(graphics.NewRect(0, 0, float32(w.Width()), float32(w.Height())))
@@ -667,6 +685,47 @@ func (s *Shell) Bind(w platform.Window, root *meui.Window) {
 	})
 	s.Relayout()
 }
+
+// SetServices installs the optional platform services and subscribes the shell
+// to application lifecycle changes. Passing nil detaches the previous service.
+func (s *Shell) SetServices(services *Services) *Shell {
+	if s.lifecycleID != nil {
+		s.lifecycleID()
+		s.lifecycleID = nil
+	}
+	if s.orientationID != nil {
+		s.orientationID()
+		s.orientationID = nil
+	}
+	if s.deeplinkID != nil {
+		s.deeplinkID()
+		s.deeplinkID = nil
+	}
+	s.services = services
+	if services != nil {
+		s.lifecycleID = services.OnLifecycle(func(state platform.LifecycleState) {
+			if s.OnLifecycle != nil {
+				s.OnLifecycle(state)
+			}
+			s.mark()
+		})
+		s.orientationID = services.OnOrientation(func(o platform.Orientation) {
+			if s.OnOrientationChanged != nil {
+				s.OnOrientationChanged(o)
+			}
+			s.mark()
+		})
+		s.deeplinkID = services.OnDeepLink(func(url string) {
+			if s.OnDeepLink != nil {
+				s.OnDeepLink(url)
+			}
+		})
+	}
+	return s
+}
+
+// Services returns the attached platform services, or nil.
+func (s *Shell) Services() *Services { return s.services }
 
 // SetInsets sets the safe-area insets. Bind does this automatically.
 func (s *Shell) SetInsets(in platform.Insets) *Shell {

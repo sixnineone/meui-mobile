@@ -77,10 +77,10 @@ links.
 ## Install
 
 ```sh
-go get github.com/sixnineone/meui-mobile@v0.2.0
+go get github.com/sixnineone/meui-mobile@v0.2.1
 ```
 
-Go 1.25 or later. The module depends on `github.com/sixnineone/meui` v0.4.0 and `github.com/sixnineone/meui-gl` v0.2.0.
+Go 1.25 or later. The module depends on `github.com/sixnineone/meui` v0.4.1 and `github.com/sixnineone/meui-gl` v0.2.1.
 
 ## Use
 
@@ -165,10 +165,10 @@ for the adapter side.
 
 - `mobile.Style` — `Auto`, `Android`, `IOS`; `Preset`, `ParseStyle`.
 - `mobile.New(Options)` / `NewShell` — build a shell.
-- `Shell.AddChild(*Page)`, `ShowPage`, `Back`, `Pages`, `Current`.
+- `Shell.AddChild(*Page)`, `ShowPage`, `PushPage`, `Back`, `Pages`, `Current`, `HistoryDepth`.
 - `Shell.Bind(platform.Window, *meui.Window, ...*mobile.Services)` — connect size, insets, keyboard; optional services add lifecycle, orientation and deep links.
 - `Shell.SetCompactWidth`, `SetSafeArea`, `SetKeyboardAvoidance`, `RevealFocused`.
-- `mobile.NewServices(platform.App)`, `Services.OnLifecycle`, `InitialDeepLink`, `PickImage`.
+- `mobile.NewServices(platform.App)`, `Services.OnLifecycle`, `InitialDeepLink`, `PickImage`, `CaptureImage`, `PlayPCM`, `RecordPCM`, `Announce`.
 - `Shell.SetFABVisible`, `SetFABLabel`, `Toast`.
 - `Shell.ShowSheet`, `ShowActionSheet`, `ShowAlert`, `ShowSearch`.
 - `Page` — a destination with `title`, `label`, `icon` and children.

@@ -44,25 +44,35 @@ limitation, and **Not yet** means there is no Android implementation.
 | Permissions | **Ready** | API-level mapping, not-determined, rationale, notification fallback |
 | Connectivity | **Ready** | Online, metered, transport, and change events |
 | Share | **Ready** | Text/URL and one `content://` file |
-| Notifications | **Ready** | Channels, importance, deep-link data, cancel; local only |
-| Location | **Partial** | Last-known only; no stream or background policy yet |
+| Notifications | **Ready** | Channels, importance, actions, deep-link data, cancel; local only |
+| Location | **Ready** | Last-known, foreground stream and a foreground-service background stream; permissions are the app's to request |
 | Biometrics | **Partial** | Android prompt; no iOS host |
 | System bars | **Partial** | Edge-to-edge and icon appearance |
 | File picker and app data | **Ready** | SDL picker + ContentResolver read/write; `AppDataDir` on the app-private path |
-| Sensors | **Ready** | Accelerometer, gyroscope, magnetometer, barometer, step counter; no rate control |
+| Sensors | **Ready** | Accelerometer, gyroscope, magnetometer, barometer, step counter; `SensorsWithRate` controls cadence |
 | Haptics | **Ready** | Android predefined effects/strong fallback |
-| Photo picker | **Ready** | Android system photo picker; no capture yet |
+| Photo picker and camera | **Ready** | Android photo picker and MediaStore camera capture |
 | Secure storage | **Ready** | Android Keystore AES/GCM |
 | Keep awake | **Ready** | `Screen.SetKeepAwake` |
 | Deep links / app links | **Ready** | `meui.json` links generate intent filters; delivered through `mobile.Services` |
-| Camera capture | **Not yet** | Photo picker exists; no in-app camera |
-| Audio / microphone | **Not yet** | No audio capability |
-| Push notifications | **Not yet** | Local notifications only |
-| Accessibility semantics | **Not yet** | Not exposed or audited |
+| Audio | **Ready** | Signed 16-bit PCM playback and microphone capture; no decoder/mixer |
+| Accessibility | **Partial** | Screen-reader announcements; no GL widget semantic tree yet |
+| Push notifications | **App-owned** | Local transport and deep links are framework; FCM/APNs stay in the app |
+| Back stack | **Ready** | `PushPage`/`Back` history in addition to tab fallback |
 | iOS device integration | **Not yet** | The iOS look is a visual idiom only; there is no iOS host/build |
 
 The detailed evidence and sequencing live in the core
 [mobile feature-set assessment](https://github.com/sixnineone/meui/blob/main/docs/mobile-featureset.md).
+
+## Push notifications are app-owned
+
+The shell transports local notifications and their deep-link payloads. Remote
+push is deliberately not an abstraction: FCM and APNs require provider
+credentials, a server, token rotation and per-app consent, and a
+lowest-common-denominator wrapper would hide the part that actually fails. Add
+the provider SDK to the app, register the token with your backend, and hand the
+received payload to the same `mobile.Services.OnDeepLink` route used by normal
+links.
 
 ## Install
 

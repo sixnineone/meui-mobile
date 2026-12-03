@@ -196,3 +196,21 @@ func TestCompactWidth(t *testing.T) {
 		t.Fatalf("content width after compact override = %.0f, want 800", got)
 	}
 }
+
+func TestPushPageCreatesHistory(t *testing.T) {
+	s := build(t, Android, 360, 640, platform.Insets{})
+	s.PushPage(2)
+	s.PushPage(1)
+	if s.HistoryDepth() != 2 {
+		t.Fatalf("history depth = %d, want 2", s.HistoryDepth())
+	}
+	if !s.Back() || s.Current() != 2 {
+		t.Fatalf("first back = page %d, want 2", s.Current())
+	}
+	if !s.Back() || s.Current() != 0 {
+		t.Fatalf("second back = page %d, want 0", s.Current())
+	}
+	if s.Back() {
+		t.Fatal("back on the first page should fall through")
+	}
+}

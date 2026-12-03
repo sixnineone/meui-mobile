@@ -11,11 +11,13 @@ import "github.com/sixnineone/meui/platform"
 // supply a fake lifecycle, and an app can keep the same value for the lifetime
 // of its process.
 type Services struct {
-	App         platform.App
-	Lifecycle   platform.Lifecycle
-	Orientation platform.OrientationService
-	DeepLinks   platform.DeepLinks
-	Media       platform.Media
+	App           platform.App
+	Lifecycle     platform.Lifecycle
+	Orientation   platform.OrientationService
+	DeepLinks     platform.DeepLinks
+	Media         platform.Media
+	Audio         platform.Audio
+	Accessibility platform.Accessibility
 }
 
 // NewServices derives the available services from a backend. The lifecycle is
@@ -34,6 +36,12 @@ func NewServices(app platform.App) *Services {
 		}
 		if m, ok := app.Media(); ok {
 			s.Media = m
+		}
+		if a, ok := app.Audio(); ok {
+			s.Audio = a
+		}
+		if a, ok := app.Accessibility(); ok {
+			s.Accessibility = a
 		}
 	}
 	return s
@@ -89,6 +97,38 @@ func (s *Services) PickImage() (platform.FileRef, error) {
 		return platform.FileRef{}, platform.ErrUnsupportedRef
 	}
 	return s.Media.PickImage()
+}
+
+// CaptureImage opens the native camera, or reports that none is available.
+func (s *Services) CaptureImage() (platform.FileRef, error) {
+	if s == nil || s.Media == nil {
+		return platform.FileRef{}, platform.ErrUnsupportedRef
+	}
+	return s.Media.CaptureImage()
+}
+
+// PlayPCM plays signed 16-bit PCM, or reports that audio is unavailable.
+func (s *Services) PlayPCM(rate, channels int, data []byte) (func(), error) {
+	if s == nil || s.Audio == nil {
+		return nil, platform.ErrUnsupportedRef
+	}
+	return s.Audio.PlayPCM(rate, channels, data)
+}
+
+// RecordPCM starts microphone capture; the callback runs on the audio thread.
+func (s *Services) RecordPCM(rate, channels int, fn func([]byte)) (func(), error) {
+	if s == nil || s.Audio == nil {
+		return nil, platform.ErrUnsupportedRef
+	}
+	return s.Audio.RecordPCM(rate, channels, fn)
+}
+
+// Announce sends a live-region message to the platform screen reader.
+func (s *Services) Announce(message string) error {
+	if s == nil || s.Accessibility == nil {
+		return platform.ErrUnsupportedRef
+	}
+	return s.Accessibility.Announce(message)
 }
 
 // OnDeepLink subscribes to URLs delivered while the app is running.

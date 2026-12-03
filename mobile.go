@@ -213,6 +213,7 @@ type Shell struct {
 	applyOutsets  bool
 	compactWidth  float32
 	navSignature  string
+	history       []int
 
 	appBar      *widgets.TopAppBar
 	header      *meui.Panel
@@ -602,6 +603,9 @@ func (s *Shell) ShowPage(i int) {
 	if s.OnPageChanged != nil {
 		s.OnPageChanged(i)
 	}
+	if s.services != nil && s.pages[i].Title != "" {
+		_ = s.services.Announce(s.pages[i].Title)
+	}
 	s.ValidateLayout()
 	if s.window != nil {
 		s.window.MarkForRedraw()
@@ -609,15 +613,38 @@ func (s *Shell) ShowPage(i int) {
 	s.mark()
 }
 
-// Back moves to the previous destination and reports whether it did. Bind wires
-// the window's back gesture to it when the root supports SetOnBack.
+// PushPage selects a destination and records the previous one on the back
+// stack. Use it for programmatic drill-down; tapping a tab uses ShowPage and does
+// not create history.
+func (s *Shell) PushPage(i int) {
+	if s.active != i && s.active >= 0 && s.active < len(s.pages) {
+		s.history = append(s.history, s.active)
+	}
+	s.ShowPage(i)
+}
+
+// Back pops the explicit history stack, then falls back to the previous tab and
+// reports whether it moved. Bind wires the window's back gesture to it when the
+// root supports SetOnBack.
 func (s *Shell) Back() bool {
+	if n := len(s.history); n > 0 {
+		i := s.history[n-1]
+		s.history = s.history[:n-1]
+		s.ShowPage(i)
+		return true
+	}
 	if s.active <= 0 {
 		return false
 	}
 	s.ShowPage(s.active - 1)
 	return true
 }
+
+// HistoryDepth reports how many programmatic drill-downs can be popped.
+func (s *Shell) HistoryDepth() int { return len(s.history) }
+
+// ClearHistory discards the explicit back stack.
+func (s *Shell) ClearHistory() { s.history = nil }
 
 // Snackbar exposes the message strip.
 func (s *Shell) Snackbar() *widgets.Snackbar { return s.snack }

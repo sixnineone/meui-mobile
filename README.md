@@ -46,7 +46,7 @@ limitation, and **Not yet** means there is no Android implementation.
 | Share | **Ready** | Text/URL and one `content://` file |
 | Notifications | **Ready** | Channels, importance, actions, deep-link data, cancel; local only |
 | Location | **Ready** | Last-known, foreground stream and a foreground-service background stream; permissions are the app's to request |
-| Biometrics | **Partial** | Android prompt; no iOS host |
+| Biometrics | **Partial** | Android prompt; iOS bridge not implemented |
 | System bars | **Partial** | Edge-to-edge and icon appearance |
 | File picker and app data | **Ready** | SDL picker + ContentResolver read/write; `AppDataDir` on the app-private path |
 | Sensors | **Ready** | Accelerometer, gyroscope, magnetometer, barometer, step counter; `SensorsWithRate` controls cadence |
@@ -59,7 +59,7 @@ limitation, and **Not yet** means there is no Android implementation.
 | Accessibility | **Partial** | Shell navigation and app-published nodes are exposed; arbitrary GL content still needs labels |
 | Push notifications | **App-owned** | Local transport and deep links are framework; FCM/APNs stay in the app |
 | Back stack | **Ready** | `PushPage`/`Back` history in addition to tab fallback |
-| iOS device integration | **In progress** | Host scaffold exists privately; no macOS/Xcode build has been verified. iOS remains idiom-only until it builds |
+| iOS device integration | **Build-verified, runtime unverified** | `sixnineone/meui-ios` builds the c-archive, SDL3 xcframework and Xcode app in CI. Simulator install/launch was reached; the launch crash is fixed but the fixed run is blocked on GitHub macOS runner scheduling. Device services are still partial |
 
 The detailed evidence and sequencing live in the core
 [mobile feature-set assessment](https://github.com/sixnineone/meui/blob/main/docs/mobile-featureset.md).
@@ -72,15 +72,14 @@ credentials, a server, token rotation and per-app consent, and a
 lowest-common-denominator wrapper would hide the part that actually fails. Add
 the provider SDK to the app, register the token with your backend, and hand the
 received payload to the same `mobile.Services.OnDeepLink` route used by normal
-links.
 
 ## Install
 
 ```sh
-go get github.com/sixnineone/meui-mobile@v0.4.0
+go get github.com/sixnineone/meui-mobile@v0.4.4
 ```
 
-Go 1.25 or later. The module depends on `github.com/sixnineone/meui` v0.4.2 and `github.com/sixnineone/meui-gl` v0.2.2.
+Go 1.25 or later. The module depends on `github.com/sixnineone/meui` v0.5.6 and `github.com/sixnineone/meui-gl` v0.5.6. Current release: v0.4.4.
 
 ## Use
 
@@ -176,9 +175,9 @@ for the adapter side.
 
 ## Status
 
-**v0.1.0** — the mobile shell extracted from `meui` as its own module. The
-`mobile` package in the core module remains for compatibility while consumers
-move; new work belongs here.
+**v0.4.4** — current mobile shell release. It depends on core v0.5.6 and the
+GL adapter v0.5.6; the Android host is `meui-android` v0.1.12. The `mobile`
+package in core remains a compatibility surface while consumers move.
 
 ## Licence
 

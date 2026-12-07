@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.4.6] — 2026-12-07
+
+- Reworked `examples/hummock` into a QML scene with real clickable cards,
+  transport controls, tabs, queue rows and a popup for every control. Album art
+  remains PNG assets; the layout and interaction are QML widgets.
+
 ## [0.4.5] — 2026-12-07
 
 - Added `examples/hummock`, a custom-drawn music player with library, expanded

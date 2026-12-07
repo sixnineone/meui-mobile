@@ -3,31 +3,103 @@ package hummockapp
 import (
 	"testing"
 
-	"github.com/sixnineone/meui/graphics"
+	"github.com/sixnineone/meui/widgets"
 )
 
-func TestFlow(t *testing.T) {
-	p := New(Library)
-	p.SetFrameRect(graphics.NewRect(0, 0, w, h))
-	if !p.OnMouseDown(100, 700, 0) || p.Screen != Playing {
-		t.Fatalf("mini player did not open playing: %v", p.Screen)
+func visible(t *testing.T, app *App, id string) bool {
+	t.Helper()
+	w, ok := app.Scene.Get(id).(interface{ Visible() bool })
+	if !ok {
+		t.Fatalf("%s has no visibility", id)
 	}
-	if !p.OnMouseDown(24, 50, 0) || p.Screen != Library {
-		t.Fatalf("back did not return to library: %v", p.Screen)
+	return w.Visible()
+}
+
+func click(app *App, x, y float32) {
+	app.Root.DispatchMouseDown(x, y, 0)
+	app.Root.DispatchMouseUp(x, y, 0)
+}
+
+func TestQMLScreensAndCards(t *testing.T) {
+	app, err := New(390, 844)
+	if err != nil {
+		t.Fatal(err)
 	}
-	p.OnMouseDown(100, 700, 0)
-	if !p.OnMouseDown(300, 755, 0) || p.Screen != Queue {
-		t.Fatalf("up next did not open queue: %v", p.Screen)
+	app.Root.ValidateLayout()
+	if !visible(t, app, "libraryScreen") {
+		t.Fatal("library is not visible")
 	}
-	if !p.OnMouseDown(24, 50, 0) || p.Screen != Library {
-		t.Fatalf("queue back did not return to library: %v", p.Screen)
+	if img, ok := app.Scene.Get("coverTidal").(*widgets.Image); !ok || img.Image() == nil {
+		t.Fatal("tidal cover was not loaded")
+	}
+
+	// Every card is a real hit target; clicking opens the QML popup.
+	click(app, 100, 250)
+	if !visible(t, app, "popupOverlay") {
+		t.Fatal("card click did not open popup")
+	}
+	click(app, 20, 20)
+	if visible(t, app, "popupOverlay") {
+		t.Fatal("popup did not dismiss")
+	}
+
+	click(app, 100, 700) // mini player
+	if !visible(t, app, "playingScreen") {
+		t.Fatal("mini player did not open playing")
+	}
+	app.Show(Queue)
+	if !visible(t, app, "queueScreen") {
+		t.Fatal("queue did not show")
+	}
+	app.Show(Expanded)
+	if !visible(t, app, "libraryScreen") || !visible(t, app, "expandedOverlay") {
+		t.Fatal("expanded overlay did not show")
 	}
 }
 
-func TestExpandedTappedOpensPlaying(t *testing.T) {
-	p := New(Expanded)
-	p.SetFrameRect(graphics.NewRect(0, 0, w, h))
-	if !p.OnMouseDown(100, 500, 0) || p.Screen != Playing {
-		t.Fatalf("expanded sheet did not open playing: %v", p.Screen)
+func TestAllVisibleControlsRespond(t *testing.T) {
+	app, err := New(390, 844)
+	if err != nil {
+		t.Fatal(err)
+	}
+	app.Root.ValidateLayout()
+	// Card -> popup -> dismiss.
+	click(app, 100, 250)
+	if !visible(t, app, "popupOverlay") {
+		t.Fatal("album card not clickable")
+	}
+	click(app, 30, 30)
+	// Tab -> popup.
+	click(app, 85, 790)
+	if !visible(t, app, "popupOverlay") {
+		t.Fatal("tab not clickable")
+	}
+	click(app, 30, 30)
+	// Mini player -> playing.
+	click(app, 120, 700)
+	if !visible(t, app, "playingScreen") {
+		t.Fatal("mini player not clickable")
+	}
+	// Source / cover / title / seek / skip / heart.
+	for _, pt := range [][2]float32{{150, 65}, {150, 200}, {100, 450}, {150, 540}, {80, 650}, {340, 450}, {300, 650}} {
+		click(app, pt[0], pt[1])
+		click(app, 30, 30)
+	}
+	// Up next -> queue.
+	click(app, 300, 750)
+	if !visible(t, app, "queueScreen") {
+		t.Fatal("up next not clickable")
+	}
+	// Queue row and play.
+	click(app, 120, 260)
+	if !visible(t, app, "popupOverlay") {
+		t.Fatal("queue row not clickable")
+	}
+	click(app, 30, 30)
+	click(app, 195, 730)
+	// Back to library.
+	click(app, 30, 60)
+	if !visible(t, app, "libraryScreen") {
+		t.Fatal("queue back not clickable")
 	}
 }

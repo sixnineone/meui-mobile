@@ -76,10 +76,10 @@ received payload to the same `mobile.Services.OnDeepLink` route used by normal
 ## Install
 
 ```sh
-go get github.com/sixnineone/meui-mobile@v0.4.4
+go get github.com/sixnineone/meui-mobile@v0.4.5
 ```
 
-Go 1.25 or later. The module depends on `github.com/sixnineone/meui` v0.5.6 and `github.com/sixnineone/meui-gl` v0.5.6. Current release: v0.4.4.
+Go 1.25 or later. The module depends on `github.com/sixnineone/meui` v0.5.90 and `github.com/sixnineone/meui-gl` v0.5.22. Current release: v0.4.5.
 
 ## Use
 
@@ -142,6 +142,19 @@ go run ./examples/phone -shot phone.png
 It covers a portfolio page, search/watchlist, profile, and a Kit page with
 buttons, selection controls, fields, swipe rows, pull-to-refresh, banner and
 token swatches.
+
+## Hummock
+
+[`examples/hummock`](examples/hummock) is the all-custom showcase: a music
+player whose entire UI, including its album art and phone chrome, is drawn by
+MeUI. It looks the same on both idioms and on desktop.
+
+```sh
+go run ./examples/hummock
+go run ./examples/hummock -montage -shot hummock-states.png
+```
+
+![Hummock states](examples/hummock/screens/montage.png)
 
 ## Screenshots
 

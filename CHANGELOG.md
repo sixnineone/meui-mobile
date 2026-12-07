@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.4.5] — 2026-12-07
+
+- Added `examples/hummock`, a custom-drawn music player with library, expanded
+  player, now-playing and up-next states plus a 1800×923 montage.
+- Updated the module to `meui` v0.5.90 and `meui-gl` v0.5.22.
+
 ## [0.1.0] — 2026-12-03
 
 - Initial standalone release of the MeUI mobile shell.

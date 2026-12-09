@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.4.11] — 2026-12-09
+
+- Updated the module to `meui` v0.7.2 (pause-safe fling).
+
 ## [0.4.10] — 2026-12-09
 
 - Updated the module to `meui` v0.7.1 (cover-fitted Hummock viewport, no

@@ -57,6 +57,9 @@ func New(width, height int) (*App, error) {
 	if !ok {
 		return nil, fmt.Errorf("hummockapp: root is %T, want *meui.Window", scene.Root)
 	}
+	// This is a fixed-design custom screen: keep the authored 390x844
+	// coordinates and let the window fit them to the real safe area uniformly.
+	root.SetViewportFit(float32(width), float32(height))
 	app := &App{Scene: scene, Root: root, playing: true}
 	if err := app.loadCovers(); err != nil {
 		return nil, err

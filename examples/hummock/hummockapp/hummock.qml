@@ -14,18 +14,6 @@ Window {
     anchors.fill: parent
     color: "#F7F3E9"
 
-    // Simulated status bar. This is part of the custom artwork, not system chrome.
-    Text { x: 32; y: 16; text: "10:08"; font.pixelSize: 15; font.weight: 700; color: "#11100E" }
-    Rectangle { x: 132; y: 10; width: 126; height: 34; radius: 17; color: "#080809" }
-    Rectangle { x: 242; y: 22; width: 8; height: 8; radius: 4; color: "#1C2636" }
-    Rectangle { x: 292; y: 28; width: 3; height: 4; color: "#11100E" }
-    Rectangle { x: 297; y: 25; width: 3; height: 7; color: "#11100E" }
-    Rectangle { x: 302; y: 22; width: 3; height: 10; color: "#11100E" }
-    Rectangle { x: 307; y: 19; width: 3; height: 13; color: "#11100E" }
-    Text { x: 314; y: 15; text: "◔"; font.pixelSize: 16; color: "#11100E" }
-    Rectangle { x: 338; y: 20; width: 24; height: 12; radius: 3; color: "#00000000"; border.width: 1.5; border.color: "#11100E" }
-    Rectangle { x: 341; y: 23; width: 16; height: 6; radius: 1; color: "#11100E" }
-    Rectangle { x: 363; y: 24; width: 2; height: 4; color: "#11100E" }
 
     Text { id: libraryTitle; x: 24; y: 70; width: 340; height: 48; text: "Library"; font.pixelSize: 38; font.weight: 700; color: "#11100E" }
     Text { x: 24; y: 132; text: "Recently played"; font.pixelSize: 17; font.weight: 700; color: "#11100E" }
@@ -137,16 +125,6 @@ Window {
     color: "#083963"
     visible: false
 
-    Text { x: 32; y: 16; text: "10:08"; font.pixelSize: 15; font.weight: 700; color: "#FFFFFF" }
-    Rectangle { x: 132; y: 10; width: 126; height: 34; radius: 17; color: "#080809" }
-    Rectangle { x: 292; y: 28; width: 3; height: 4; color: "#FFFFFF" }
-    Rectangle { x: 297; y: 25; width: 3; height: 7; color: "#FFFFFF" }
-    Rectangle { x: 302; y: 22; width: 3; height: 10; color: "#FFFFFF" }
-    Rectangle { x: 307; y: 19; width: 3; height: 13; color: "#FFFFFF" }
-    Text { x: 314; y: 15; text: "◔"; font.pixelSize: 16; color: "#FFFFFF" }
-    Rectangle { x: 338; y: 20; width: 24; height: 12; radius: 3; color: "#00000000"; border.width: 1.5; border.color: "#FFFFFF" }
-    Rectangle { x: 341; y: 23; width: 16; height: 6; radius: 1; color: "#FFFFFF" }
-    Rectangle { x: 363; y: 24; width: 2; height: 4; color: "#FFFFFF" }
 
     Rectangle {
       id: playingBack
@@ -211,8 +189,6 @@ Window {
     color: "#083963"
     visible: false
 
-    Text { x: 32; y: 16; text: "10:08"; font.pixelSize: 15; font.weight: 700; color: "#FFFFFF" }
-    Rectangle { x: 132; y: 10; width: 126; height: 34; radius: 17; color: "#080809" }
     Rectangle {
       id: queueBack
       x: 12; y: 42; width: 52; height: 44; color: "#00000000"; clickable: true; cursor: "pointing"

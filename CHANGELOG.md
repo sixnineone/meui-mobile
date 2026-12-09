@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.4.9] — 2026-12-09
+
+- Updated the module to `meui` v0.7.0 (delegate list views, capped flings,
+  fitted-viewport background colour).
+
 ## [0.4.8] — 2026-12-09
 
 - Removed the QML-drawn simulated status bar (clock, camera cutout, signal,

@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.4.12] — 2026-12-09
+
+- Updated the module to `meui` v0.7.3 (50% fling cap).
+
 ## [0.4.11] — 2026-12-09
 
 - Updated the module to `meui` v0.7.2 (pause-safe fling).

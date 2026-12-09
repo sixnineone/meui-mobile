@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.4.10] — 2026-12-09
+
+- Updated the module to `meui` v0.7.1 (cover-fitted Hummock viewport, no
+  letterbox gutters).
+
 ## [0.4.9] — 2026-12-09
 
 - Updated the module to `meui` v0.7.0 (delegate list views, capped flings,

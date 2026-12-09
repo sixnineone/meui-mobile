@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.4.8] — 2026-12-09
+
+- Removed the QML-drawn simulated status bar (clock, camera cutout, signal,
+  battery) from all Hummock screens. System chrome belongs to the OS, not the
+  app.
+
+## [0.4.7] — 2026-12-09
+
+- Hummock now calls `Window.SetViewportFit`: the fixed 390×844 QML design is
+  uniformly scaled/centred in the real surface with 3px bottom breathing room.
+- Updated the module to `meui` v0.6.6.
+
 ## [0.4.6] — 2026-12-07
 
 - Reworked `examples/hummock` into a QML scene with real clickable cards,

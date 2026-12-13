@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.2] — 2026-12-13
+
+- Updated the module to `meui` v0.8.2 (delegate row-height parsing and
+  per-paint row clipping/frame re-assertion, fixing overlapping cover art).
+
+
 ## [0.5.1] — 2026-12-13
 
 - Updated the module to `meui` v0.8.1, and padded the Hummock Library/Up Next

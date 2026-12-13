@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.1] — 2026-12-13
+
+- Updated the module to `meui` v0.8.1, and padded the Hummock Library/Up Next
+  delegate rows (92/86px with separators) so cover art no longer bleeds
+  between rows.
+
+
 ## [0.5.0] — 2026-12-13
 
 - Hummock is now a real streaming media player: 15 Jamendo/Openverse audio

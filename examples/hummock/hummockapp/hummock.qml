@@ -25,14 +25,15 @@ Window {
       x: 24; y: 176; width: 342; height: 486
       model: __PLAYLIST__
       delegate: Rectangle {
-        height: 78
+        height: 92
         color: "#00000000"
-        Image { x: 0; y: 5; width: 68; height: 68; radius: 5; source: model.cover; fillMode: "cover" }
-        Text { x: 82; y: 9; width: 218; height: 20; text: model.title; elide: true; font.pixelSize: 14; font.weight: 700; color: "#11100E" }
-        Text { x: 82; y: 31; width: 218; height: 16; text: model.artist; elide: true; font.pixelSize: 11; color: "#6C6A63" }
-        Text { x: 82; y: 51; width: 218; height: 14; text: model.album; elide: true; font.pixelSize: 9; color: "#8A877F" }
-        Text { x: 300; y: 8; width: 42; height: 14; text: model.badge; font.pixelSize: 8; font.weight: 700; color: "#083963"; horizontalAlignment: "right" }
-        Text { x: 304; y: 28; width: 38; height: 28; text: "›"; font.pixelSize: 22; color: "#6C6A63"; horizontalAlignment: "right"; verticalAlignment: "center" }
+        Image { x: 4; y: 12; width: 68; height: 68; radius: 5; source: model.cover; fillMode: "cover" }
+        Text { x: 86; y: 16; width: 214; height: 20; text: model.title; elide: true; font.pixelSize: 14; font.weight: 700; color: "#11100E" }
+        Text { x: 86; y: 38; width: 214; height: 16; text: model.artist; elide: true; font.pixelSize: 11; color: "#6C6A63" }
+        Text { x: 86; y: 58; width: 214; height: 14; text: model.album; elide: true; font.pixelSize: 9; color: "#8A877F" }
+        Text { x: 300; y: 14; width: 42; height: 14; text: model.badge; font.pixelSize: 8; font.weight: 700; color: "#083963"; horizontalAlignment: "right" }
+        Text { x: 304; y: 34; width: 38; height: 28; text: "›"; font.pixelSize: 22; color: "#6C6A63"; horizontalAlignment: "right"; verticalAlignment: "center" }
+        Rectangle { x: 4; y: 91; width: 334; height: 1; color: "#E5E0D3" }
       }
     }
     Rectangle { id: libraryCredits; x: 24; y: 664; width: 342; height: 16; color: "#00000000"; clickable: true; cursor: "pointing"
@@ -207,14 +208,15 @@ Window {
       x: 24; y: 222; width: 342; height: 356
       model: __PLAYLIST__
       delegate: Rectangle {
-        height: 74
+        height: 86
         color: "#00000000"
-        Image { x: 0; y: 8; width: 52; height: 52; radius: 4; source: model.cover; fillMode: "cover" }
-        Text { x: 64; y: 10; width: 232; height: 20; text: model.title; elide: true; font.pixelSize: 14; font.weight: 700; color: "#FFFFFF" }
-        Text { x: 64; y: 31; width: 232; height: 16; text: model.artist; elide: true; font.pixelSize: 10; color: "#B8FFFFFF" }
-        Text { x: 64; y: 48; width: 232; height: 14; text: model.meta; elide: true; font.pixelSize: 9; color: "#8FB8D4" }
-        Text { x: 300; y: 10; width: 42; height: 14; text: model.badge; font.pixelSize: 8; font.weight: 700; color: "#FFFFFF"; horizontalAlignment: "right" }
-        Text { x: 304; y: 34; width: 34; height: 22; text: "≡"; font.pixelSize: 18; color: "#59FFFFFF"; horizontalAlignment: "right" }
+        Image { x: 4; y: 14; width: 56; height: 56; radius: 4; source: model.cover; fillMode: "cover" }
+        Text { x: 72; y: 16; width: 224; height: 20; text: model.title; elide: true; font.pixelSize: 14; font.weight: 700; color: "#FFFFFF" }
+        Text { x: 72; y: 37; width: 224; height: 16; text: model.artist; elide: true; font.pixelSize: 10; color: "#B8FFFFFF" }
+        Text { x: 72; y: 55; width: 224; height: 14; text: model.meta; elide: true; font.pixelSize: 9; color: "#8FB8D4" }
+        Text { x: 300; y: 16; width: 42; height: 14; text: model.badge; font.pixelSize: 8; font.weight: 700; color: "#FFFFFF"; horizontalAlignment: "right" }
+        Text { x: 304; y: 40; width: 34; height: 22; text: "≡"; font.pixelSize: 18; color: "#59FFFFFF"; horizontalAlignment: "right" }
+        Rectangle { x: 4; y: 85; width: 334; height: 1; color: "#1E5A85" }
       }
     }
     Rectangle { id: queueCredits; x: 24; y: 582; width: 342; height: 16; color: "#00000000"; clickable: true; cursor: "pointing"

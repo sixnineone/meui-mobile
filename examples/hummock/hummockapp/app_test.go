@@ -29,20 +29,21 @@ func TestQMLScreensAndCards(t *testing.T) {
 	if !visible(t, app, "libraryScreen") {
 		t.Fatal("library is not visible")
 	}
-	if img, ok := app.Scene.Get("coverTidal").(*widgets.Image); !ok || img.Image() == nil {
-		t.Fatal("tidal cover was not loaded")
+	if img, ok := app.Scene.Get("miniCover").(*widgets.Image); !ok || img.Image() == nil {
+		t.Fatal("album cover was not loaded")
+	}
+	if got := len(app.tracks); got < 15 {
+		t.Fatalf("catalogue has %d tracks, want at least 15", got)
 	}
 
-	// Every card is a real hit target; clicking opens the QML popup.
+	// A library row is a real delegate; tapping it starts the item and opens
+	// the now-playing screen.
 	click(app, 100, 250)
-	if !visible(t, app, "popupOverlay") {
-		t.Fatal("card click did not open popup")
-	}
-	click(app, 20, 20)
-	if visible(t, app, "popupOverlay") {
-		t.Fatal("popup did not dismiss")
+	if !visible(t, app, "playingScreen") {
+		t.Fatal("library row did not open now-playing")
 	}
 
+	click(app, 30, 60)   // back
 	click(app, 100, 700) // mini player
 	if !visible(t, app, "playingScreen") {
 		t.Fatal("mini player did not open playing")
@@ -63,12 +64,12 @@ func TestAllVisibleControlsRespond(t *testing.T) {
 		t.Fatal(err)
 	}
 	app.Root.ValidateLayout()
-	// Card -> popup -> dismiss.
+	// Library delegate -> now playing.
 	click(app, 100, 250)
-	if !visible(t, app, "popupOverlay") {
-		t.Fatal("album card not clickable")
+	if !visible(t, app, "playingScreen") {
+		t.Fatal("library delegate not clickable")
 	}
-	click(app, 30, 30)
+	click(app, 30, 60) // back to library
 	// Tab -> popup.
 	click(app, 85, 790)
 	if !visible(t, app, "popupOverlay") {
@@ -90,12 +91,12 @@ func TestAllVisibleControlsRespond(t *testing.T) {
 	if !visible(t, app, "queueScreen") {
 		t.Fatal("up next not clickable")
 	}
-	// Queue row and play.
+	// Queue delegate -> now playing; then back to the queue.
 	click(app, 120, 260)
-	if !visible(t, app, "popupOverlay") {
-		t.Fatal("queue row not clickable")
+	if !visible(t, app, "playingScreen") {
+		t.Fatal("queue delegate not clickable")
 	}
-	click(app, 30, 30)
+	app.Show(Queue)
 	click(app, 195, 730)
 	// Back to library.
 	click(app, 30, 60)

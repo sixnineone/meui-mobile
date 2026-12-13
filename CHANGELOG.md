@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.5.0] — 2026-12-13
+
+- Hummock is now a real streaming media player: 15 Jamendo/Openverse audio
+  tracks plus Sintel and Big Buck Bunny trailers from W3C/Blender (CC BY),
+  with embedded cover art, in Library and Up Next model/delegate ListViews.
+  Playback uses the new `meui v0.8.0` platform media player (Android
+  MediaPlayer for audio, VideoView for video), with play/pause, seek,
+  previous/next and live position/duration. See `tracks.go` for the
+  per-track licences and attribution shown in the app's credits popup.
+
 ## [0.4.12] — 2026-12-09
 
 - Updated the module to `meui` v0.7.3 (50% fling cap).

@@ -268,6 +268,10 @@ type Shell struct {
 	orientationID func()
 	deeplinkID    func()
 	a11yID        func()
+
+	// stateAppID, when set via EnableStatePersistence, keys automatic
+	// widget-state persistence (see statepersist.go).
+	stateAppID string
 }
 
 // NewShell builds an empty shell. QML calls this; Go callers normally use New.
@@ -735,6 +739,8 @@ func (s *Shell) Bind(w platform.Window, root *meui.Window, services ...*Services
 			s.RevealFocused()
 		}
 	})
+	// STATE-1: restore persisted widget state before first paint.
+	s.restorePersistedState()
 	s.Relayout()
 }
 
@@ -762,6 +768,11 @@ func (s *Shell) SetServices(services *Services) *Shell {
 		s.lifecycleID = services.OnLifecycle(func(state platform.LifecycleState) {
 			if s.OnLifecycle != nil {
 				s.OnLifecycle(state)
+			}
+			// Backgrounding is the last reliable save point before
+			// the OS may kill the process (STATE-1 persistence).
+			if state == platform.LifecycleBackground {
+				s.SaveStateNow()
 			}
 			s.mark()
 		})

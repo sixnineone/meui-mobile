@@ -47,7 +47,7 @@ limitation, and **Not yet** means there is no Android implementation.
 | Notifications | **Ready** | Channels, importance, actions, deep-link data, cancel; local only |
 | Location | **Ready** | Last-known, foreground stream and a foreground-service background stream; permissions are the app's to request |
 | Biometrics | **Partial** | Android prompt; iOS bridge not implemented |
-| System bars | **Partial** | Edge-to-edge and icon appearance |
+| System bars | **Ready** | Visible by default; edge-to-edge on by default in `AddWindow`; appearance API |
 | File picker and app data | **Ready** | SDL picker + ContentResolver read/write; `AppDataDir` on the app-private path |
 | Sensors | **Ready** | Accelerometer, gyroscope, magnetometer, barometer, step counter; `SensorsWithRate` controls cadence |
 | Haptics | **Ready** | Android predefined effects/strong fallback |
@@ -76,10 +76,10 @@ received payload to the same `mobile.Services.OnDeepLink` route used by normal
 ## Install
 
 ```sh
-go get github.com/sixnineone/meui-mobile@v0.4.6
+go get github.com/sixnineone/meui-mobile@v0.5.4
 ```
 
-Go 1.25 or later. The module depends on `github.com/sixnineone/meui` v0.5.90 and `github.com/sixnineone/meui-gl` v0.5.22. Current release: v0.4.6.
+Go 1.25 or later. The module depends on `github.com/sixnineone/meui` v0.9.16 and `github.com/sixnineone/meui-gl` v0.5.40. Current release: v0.5.4.
 
 ## Use
 
@@ -189,8 +189,8 @@ for the adapter side.
 
 ## Status
 
-**v0.4.4** — current mobile shell release. It depends on core v0.5.6 and the
-GL adapter v0.5.6; the Android host is `meui-android` v0.1.12. The `mobile`
+**v0.5.4** — current mobile shell release. It depends on core v0.9.16 and the
+GL adapter v0.5.40; the Android host is `meui-android` v0.2.2. The `mobile`
 package in core remains a compatibility surface while consumers move.
 
 ## Licence

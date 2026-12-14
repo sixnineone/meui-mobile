@@ -272,6 +272,8 @@ type Shell struct {
 	// stateAppID, when set via EnableStatePersistence, keys automatic
 	// widget-state persistence (see statepersist.go).
 	stateAppID string
+	// deliveredInitialLink guards one-shot cold-start link delivery.
+	deliveredInitialLink bool
 }
 
 // NewShell builds an empty shell. QML calls this; Go callers normally use New.
@@ -741,7 +743,28 @@ func (s *Shell) Bind(w platform.Window, root *meui.Window, services ...*Services
 	})
 	// STATE-1: restore persisted widget state before first paint.
 	s.restorePersistedState()
+	// Cold-start deep link (STATE-1): delivered ONCE, after state
+	// restore, so the handler navigates from restored state. Warm
+	// links arrive via the OnDeepLink subscription in SetServices.
+	s.deliverInitialDeepLink()
 	s.Relayout()
+}
+
+// deliverInitialDeepLink fires OnDeepLink once with the cold-start
+// URI (if any). Bind calls it after restorePersistedState so the
+// handler observes restored widget state.
+func (s *Shell) deliverInitialDeepLink() {
+	if s.deliveredInitialLink || s.services == nil {
+		return
+	}
+	url := s.services.InitialDeepLink()
+	if url == "" {
+		return
+	}
+	s.deliveredInitialLink = true
+	if s.OnDeepLink != nil {
+		s.OnDeepLink(url)
+	}
 }
 
 // SetServices installs the optional platform services and subscribes the shell

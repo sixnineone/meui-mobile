@@ -18,7 +18,7 @@ go run ./examples/hummock -screen queue
 The scene is a fixed-design fitted viewport (cover-fit, top-anchored):
 authored coordinates are scaled over the real surface and stay clear of
 the visible status bar by authored top margins — keep title offsets
-small now that Android shows its bars by default.
+small because Android shows its system bars by default.
 
 Tap a card or any control to open a QML popup with that item's label. The mini
 player opens Now Playing, **Up next** opens the queue, and the chevron returns

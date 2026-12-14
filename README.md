@@ -56,10 +56,10 @@ limitation, and **Not yet** means there is no Android implementation.
 | Keep awake | **Ready** | `Screen.SetKeepAwake` |
 | Deep links / app links | **Ready** | `meui.json` links generate intent filters; delivered through `mobile.Services` |
 | Audio | **Ready** | Signed 16-bit PCM playback and microphone capture; no decoder/mixer |
-| Accessibility | **Partial** | Shell navigation and app-published nodes are exposed; arbitrary GL content still needs labels |
+| Accessibility | **Partial** | Shell navigation and app-published nodes are exposed; arbitrary GL content needs labels |
 | Push notifications | **App-owned** | Local transport and deep links are framework; FCM/APNs stay in the app |
 | Back stack | **Ready** | `PushPage`/`Back` history in addition to tab fallback |
-| iOS device integration | **Build-verified, runtime unverified** | `sixnineone/meui-ios` builds the c-archive, SDL3 xcframework and Xcode app in CI. Simulator install/launch was reached; the launch crash is fixed but the fixed run is blocked on GitHub macOS runner scheduling. Device services are still partial |
+| iOS device integration | **Build-verified, runtime unverified** | `sixnineone/meui-ios` builds the c-archive, SDL3 xcframework and Xcode app in CI and runs the app on the simulator. Device services are partial |
 
 The detailed evidence and sequencing live in the core
 [mobile feature-set assessment](https://github.com/sixnineone/meui/blob/main/docs/mobile-featureset.md).
@@ -79,7 +79,7 @@ received payload to the same `mobile.Services.OnDeepLink` route used by normal
 go get github.com/sixnineone/meui-mobile@v0.5.4
 ```
 
-Go 1.25 or later. The module depends on `github.com/sixnineone/meui` v0.9.16 and `github.com/sixnineone/meui-gl` v0.5.40. Current release: v0.5.4.
+Go 1.25 or later. The module depends on `github.com/sixnineone/meui` and `github.com/sixnineone/meui-gl`.
 
 ## Use
 
@@ -189,9 +189,8 @@ for the adapter side.
 
 ## Status
 
-**v0.5.4** — current mobile shell release. It depends on core v0.9.16 and the
-GL adapter v0.5.40; the Android host is `meui-android` v0.2.2. The `mobile`
-package in core remains a compatibility surface while consumers move.
+Depends on core `meui`, the GL adapter `meui-gl`, and the Android host
+`meui-android`. The `mobile` package in core is a compatibility surface.
 
 ## Licence
 

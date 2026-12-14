@@ -15,14 +15,14 @@ Window {
     color: "#F7F3E9"
 
 
-    Text { id: libraryTitle; x: 24; y: 70; width: 340; height: 48; text: "Library"; font.pixelSize: 38; font.weight: 700; color: "#11100E" }
-    Text { x: 24; y: 132; text: "Recently played"; font.pixelSize: 17; font.weight: 700; color: "#11100E" }
+    Text { id: libraryTitle; x: 24; y: 24; width: 340; height: 48; text: "Library"; font.pixelSize: 38; font.weight: 700; color: "#11100E" }
+    Text { x: 24; y: 86; text: "Recently played"; font.pixelSize: 17; font.weight: 700; color: "#11100E" }
 
     // Recently played: a model/delegate ListView. The delegate is instantiated
     // once per track and owns the row's artwork and labels.
     ListView {
       id: libraryList
-      x: 24; y: 176; width: 342; height: 486
+      x: 24; y: 130; width: 342; height: 532
       model: __PLAYLIST__
       delegate: Rectangle {
         height: 92
@@ -106,20 +106,20 @@ Window {
 
     Rectangle {
       id: playingBack
-      x: 12; y: 42; width: 52; height: 44; color: "#00000000"; clickable: true; cursor: "pointing"
+      x: 12; y: 16; width: 52; height: 44; color: "#00000000"; clickable: true; cursor: "pointing"
       Text { x: 0; y: 0; width: 52; height: 44; text: "⌄"; font.pixelSize: 28; color: "#FFFFFF"; horizontalAlignment: "center"; verticalAlignment: "center" }
     }
     Rectangle {
       id: playingSource
-      x: 118; y: 48; width: 154; height: 38; color: "#00000000"; clickable: true; cursor: "pointing"
+      x: 118; y: 22; width: 154; height: 38; color: "#00000000"; clickable: true; cursor: "pointing"
       Text { x: 0; y: 0; width: 154; height: 14; text: "Playing from"; font.pixelSize: 10; color: "#B8FFFFFF"; horizontalAlignment: "center" }
       Text { id: playingSourceText; x: 0; y: 15; width: 154; height: 20; text: "Tidal Almanac"; font.pixelSize: 13; font.weight: 700; color: "#FFFFFF"; horizontalAlignment: "center" }
     }
     // Native video surface target. The Go host positions the Android
     // SurfaceView over this rectangle for video tracks.
-    Rectangle { id: videoStage; x: 24; y: 112; width: 342; height: 300; color: "#000000"; visible: false }
+    Rectangle { id: videoStage; x: 24; y: 86; width: 342; height: 300; color: "#000000"; visible: false }
 
-    Rectangle { id: playingCoverBox; x: 24; y: 112; width: 342; height: 300; color: "#00000000"; clickable: true; cursor: "pointing"
+    Rectangle { id: playingCoverBox; x: 24; y: 86; width: 342; height: 300; color: "#00000000"; clickable: true; cursor: "pointing"
       Image { id: playingCover; x: 0; y: 0; width: 342; height: 300; }
     }
     Rectangle {
@@ -174,30 +174,30 @@ Window {
 
     Rectangle {
       id: queueBack
-      x: 12; y: 42; width: 52; height: 44; color: "#00000000"; clickable: true; cursor: "pointing"
+      x: 12; y: 16; width: 52; height: 44; color: "#00000000"; clickable: true; cursor: "pointing"
       Text { x: 0; y: 0; width: 52; height: 44; text: "⌄"; font.pixelSize: 28; color: "#FFFFFF"; horizontalAlignment: "center"; verticalAlignment: "center" }
     }
     Rectangle {
       id: queueSource
-      x: 118; y: 48; width: 154; height: 38; color: "#00000000"; clickable: true; cursor: "pointing"
+      x: 118; y: 22; width: 154; height: 38; color: "#00000000"; clickable: true; cursor: "pointing"
       Text { x: 0; y: 0; width: 154; height: 14; text: "Playing from"; font.pixelSize: 10; color: "#B8FFFFFF"; horizontalAlignment: "center" }
       Text { id: queueSourceText; x: 0; y: 15; width: 154; height: 20; text: "Tidal Almanac"; font.pixelSize: 13; font.weight: 700; color: "#FFFFFF"; horizontalAlignment: "center" }
     }
     Rectangle {
       id: queueCurrent
-      x: 24; y: 100; width: 342; height: 72; color: "#00000000"; clickable: true; cursor: "pointing"
+      x: 24; y: 82; width: 342; height: 72; color: "#00000000"; clickable: true; cursor: "pointing"
       Image { id: queueCurrentCover; x: 0; y: 0; width: 54; height: 54; }
       Text { id: queueTitleText; x: 68; y: 8; width: 240; height: 22; text: "Sodium Lights"; font.pixelSize: 16; font.weight: 700; color: "#FFFFFF" }
       Text { id: queueArtistText; x: 68; y: 28; width: 240; height: 16; text: "Low Orbit Choir"; font.pixelSize: 10; color: "#B8FFFFFF" }
     }
     Rectangle {
       id: heartQueue
-      x: 314; y: 105; width: 56; height: 44; color: "#00000000"; clickable: true; cursor: "pointing"
+      x: 314; y: 87; width: 56; height: 44; color: "#00000000"; clickable: true; cursor: "pointing"
       Text { id: heartQueueIcon; x: 0; y: 0; width: 56; height: 44; text: "♥"; font.pixelSize: 24; color: "#FFFFFF"; horizontalAlignment: "center"; verticalAlignment: "center" }
     }
     Rectangle {
       id: queueHeader
-      x: 24; y: 184; width: 260; height: 30; color: "#00000000"; clickable: true; cursor: "pointing"
+      x: 24; y: 166; width: 260; height: 30; color: "#00000000"; clickable: true; cursor: "pointing"
       Text { x: 0; y: 0; width: 200; height: 30; text: "Up next"; font.pixelSize: 18; font.weight: 700; color: "#FFFFFF" }
       Text { x: 170; y: 6; width: 160; height: 18; text: "Drag to reorder"; font.pixelSize: 10; color: "#B8FFFFFF"; horizontalAlignment: "right" }
     }
@@ -205,7 +205,7 @@ Window {
     // Up Next is the same delegate shape as the library, with a compact row.
     ListView {
       id: upNextList
-      x: 24; y: 222; width: 342; height: 356
+      x: 24; y: 204; width: 342; height: 374
       model: __PLAYLIST__
       delegate: Rectangle {
         height: 86

@@ -38,7 +38,7 @@ func TestQMLScreensAndCards(t *testing.T) {
 
 	// A library row is a real delegate; tapping it starts the item and opens
 	// the now-playing screen.
-	click(app, 100, 250)
+	click(app, 100, 210)
 	if !visible(t, app, "playingScreen") {
 		t.Fatal("library row did not open now-playing")
 	}
@@ -69,7 +69,7 @@ func TestAllVisibleControlsRespond(t *testing.T) {
 	if !visible(t, app, "playingScreen") {
 		t.Fatal("library delegate not clickable")
 	}
-	click(app, 30, 60) // back to library
+	click(app, 30, 38) // back to library
 	// Tab -> popup.
 	click(app, 85, 790)
 	if !visible(t, app, "popupOverlay") {
@@ -82,9 +82,13 @@ func TestAllVisibleControlsRespond(t *testing.T) {
 		t.Fatal("mini player not clickable")
 	}
 	// Source / cover / title / seek / skip / heart.
-	for _, pt := range [][2]float32{{150, 65}, {150, 200}, {100, 450}, {150, 540}, {80, 650}, {340, 450}, {300, 650}} {
+	for _, pt := range [][2]float32{{150, 40}, {150, 150}, {100, 450}, {150, 540}, {80, 650}, {340, 450}, {300, 650}} {
 		click(app, pt[0], pt[1])
-		click(app, 30, 30)
+		// Some controls pop the overlay; dismiss it, then return via the
+		// back chevron (now centred at y=38 after the top-offset pass).
+		click(app, 30, 38)
+		click(app, 30, 38)
+		app.Show(Playing)
 	}
 	// Up next -> queue.
 	click(app, 300, 750)
@@ -92,14 +96,14 @@ func TestAllVisibleControlsRespond(t *testing.T) {
 		t.Fatal("up next not clickable")
 	}
 	// Queue delegate -> now playing; then back to the queue.
-	click(app, 120, 260)
+	click(app, 120, 240)
 	if !visible(t, app, "playingScreen") {
 		t.Fatal("queue delegate not clickable")
 	}
 	app.Show(Queue)
 	click(app, 195, 730)
 	// Back to library.
-	click(app, 30, 60)
+	click(app, 30, 38)
 	if !visible(t, app, "libraryScreen") {
 		t.Fatal("queue back not clickable")
 	}

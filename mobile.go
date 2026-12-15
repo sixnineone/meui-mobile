@@ -272,6 +272,9 @@ type Shell struct {
 	// stateAppID, when set via EnableStatePersistence, keys automatic
 	// widget-state persistence (see statepersist.go).
 	stateAppID string
+	// boundWindows registers additional windows for multi-window
+	// persistence (BindWindow, keyed by stable app-supplied ID).
+	boundWindows map[string]*meui.Window
 	// deliveredInitialLink guards one-shot cold-start link delivery.
 	deliveredInitialLink bool
 }

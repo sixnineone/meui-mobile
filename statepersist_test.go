@@ -68,3 +68,54 @@ func TestShellStatePersistenceNoFileIsFreshStart(t *testing.T) {
 		t.Fatalf("fresh field gained text: %q", tf.Text)
 	}
 }
+
+// Multi-window (STATE-1): two bound windows persist under stable IDs
+// in one envelope and each restores its own slice.
+func TestShellMultiWindowStateRoundTrip(t *testing.T) {
+	root := pointAppDataAt(t)
+	_ = os.MkdirAll(filepath.Join(root, "testapp"), 0o755)
+
+	winMain := meui.NewWindow()
+	tfMain := widgets.NewTextField()
+	tfMain.SetText("main text")
+	winMain.AddChild(tfMain)
+	winAlt := meui.NewWindow()
+	tfAlt := widgets.NewTextField()
+	tfAlt.SetText("alt text")
+	winAlt.AddChild(tfAlt)
+
+	shell := NewShell()
+	shell.EnableStatePersistence("testapp")
+	shell.window = winMain
+	shell.boundWindows = map[string]*meui.Window{"alt": winAlt}
+	shell.SaveStateNow()
+
+	data, err := os.ReadFile(filepath.Join(root, "testapp", stateFileName))
+	if err != nil {
+		t.Fatalf("state file: %v", err)
+	}
+	if _, err := meui.UnmarshalPersistedMulti(data); err != nil {
+		t.Fatalf("expected multi-window envelope: %v", err)
+	}
+
+	// Fresh trees: main restores via restorePersistedState (multi
+	// path), alt via its registered slice.
+	winMain2 := meui.NewWindow()
+	tfMain2 := widgets.NewTextField()
+	winMain2.AddChild(tfMain2)
+	winAlt2 := meui.NewWindow()
+	tfAlt2 := widgets.NewTextField()
+	winAlt2.AddChild(tfAlt2)
+
+	shell2 := NewShell()
+	shell2.EnableStatePersistence("testapp")
+	shell2.window = winMain2
+	shell2.boundWindows = map[string]*meui.Window{"alt": winAlt2}
+	shell2.restorePersistedState()
+	if tfMain2.Text != "main text" {
+		t.Fatalf("main restored %q, want %q", tfMain2.Text, "main text")
+	}
+	if tfAlt2.Text != "alt text" {
+		t.Fatalf("alt restored %q, want %q", tfAlt2.Text, "alt text")
+	}
+}
